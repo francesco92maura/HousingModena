@@ -1,0 +1,294 @@
+---
+title: "Housing Modena"
+subtitle: "Demografia, abitazioni, università e redditi · 2015–2025"
+author: "Progetto Housing Modena · ORA! Modena"
+---
+
+::: {.callout-note}
+## Stato di questa versione
+
+Questa prima versione riproduce le tabelle del documento locale
+**Modena_dati_2015_2025.md**, aggiornato al **20 novembre 2026**.
+Il render non interroga siti esterni. Le fonti citate nel documento
+devono ancora essere acquisite e verificate direttamente in questa pipeline.
+Le date delle fonti non coincidono con la data di generazione del rapporto.
+:::
+
+```{r}
+#| label: preparazione
+source("R/02_elabora.R", encoding = "UTF-8")
+source("R/funzioni.R", encoding = "UTF-8")
+dati <- leggi_csv("data/processed/serie_annuali.csv")
+fonti <- read.csv("data/fonti.csv", stringsAsFactors = FALSE, fileEncoding = "UTF-8")
+stati <- c(
+  riportato_nel_documento = "Nel documento",
+  calcolato_da_documento = "Ricalcolato",
+  mancante = "Non disponibile",
+  attribuzione_inferita = "Territorio inferito",
+  discrepanza_segnalata = "Discrepanza",
+  provvisorio = "Provvisorio",
+  stima = "Stima"
+)
+numero <- function(x, cifre = 0) {
+  risultato <- rep("n.d.", length(x))
+  ok <- !is.na(x)
+  risultato[ok] <- formatC(x[ok], format = "f", digits = cifre,
+                            big.mark = ".", decimal.mark = ",")
+  risultato
+}
+tabella <- function(indicatore, cifre = 0, dicembre = FALSE) {
+  d <- dati[dati$indicatore == indicatore, ]
+  if (length(unique(d$territorio)) > 1L) stop("Selezionare un solo territorio.")
+  url <- fonti$url[match(d$fonte_id, fonti$fonte_id)]
+  riferimenti <- ifelse(is.na(url) | url == "", d$fonte_id,
+                         paste0("[", d$fonte_id, "](", url, ")"))
+  risultato <- data.frame(
+    Periodo = d$periodo, Valore = numero(d$valore, cifre),
+    Stato = unname(stati[d$stato_dato]), Fonte = riferimenti,
+    check.names = FALSE
+  )
+  names(risultato)[2] <- paste0("Valore (", unique(d$unita), ")")
+  if (dicembre) {
+    risultato <- cbind(risultato[1:2], Dicembre = numero(d$valore_dicembre, cifre),
+                       risultato[3:4])
+  }
+  knitr::kable(risultato, align = c("l", rep("r", ncol(risultato) - 3L), "l", "l"))
+}
+figura <- function(nome) {
+  percorso <- file.path("output", "figure", paste0(nome, ".png"))
+  # Incorpora l'immagine nell'HTML evitando copie annidate in output/output/.
+  knitr::include_graphics(knitr::image_uri(percorso), error = FALSE)
+}
+```
+
+# Perimetro e lettura
+
+Il territorio principale è il **Comune di Modena (ISTAT 036023)**.
+Il PIL pro capite riguarda la **Provincia di Modena (NUTS ITH54)**,
+confrontata con l'Italia. Una stima del PIL comunale è esposta separatamente.
+
+Gli importi sono in euro correnti, salvo le variazioni del PIL in volume.
+`n.d.` significa dato mancante, non zero. Le lacune non sono interpolate.
+Per gli studenti, l'anno 2015 corrisponde all'a.a. 2014/15; per i redditi
+si usa l'anno d'imposta.
+
+Le regole complete sono nelle [note metodologiche](note/metodologia.md).
+Il [documento iniziale](note/Modena_dati_2015_2025.md) conserva le fonti,
+le discrepanze e i limiti della ricerca da cui parte questa versione.
+
+# Numero di residenti
+
+Popolazione iscritta all'anagrafe al 31 dicembre. Il dato 2024 adottato è
+la revisione riportata nel documento; la serie non è concatenata con
+la popolazione statistica ISTAT.
+
+```{r}
+#| label: fig-residenti
+#| fig-cap: "Residenti anagrafici nel Comune di Modena."
+#| fig-alt: "Andamento annuale della popolazione anagrafica comunale dal 2015 al 2025."
+figura("residenti")
+```
+
+```{r}
+tabella("residenti")
+```
+
+# Età media
+
+Età media della popolazione anagrafica comunale a fine anno.
+Per il 2017, 2019 e 2021 il documento privilegia il DUP rispetto al portale
+sintetico: le discrepanze restano annotate nei dataset. I decimali
+mostrati in tabella non aumentano la precisione della fonte.
+
+```{r}
+#| label: fig-eta-media
+#| fig-cap: "Età media nel Comune di Modena."
+#| fig-alt: "Andamento dell'età media dei residenti dal 2015 al 2025."
+figura("eta_media")
+```
+
+```{r}
+tabella("eta_media", 2)
+```
+
+# Prezzi richiesti di vendita
+
+Indicatori Idealista per case e appartamenti nel Comune:
+**prezzi richiesti negli annunci, non prezzi effettivi dei rogiti**.
+La media annuale è la media aritmetica dei 12 indicatori mensili
+dell'appendice A; dicembre è riportato separatamente.
+Lo storico trascritto incorpora revisioni metodologiche retroattive.
+
+```{r}
+#| label: fig-vendite
+#| fig-cap: "Prezzi richiesti di vendita, media annuale, euro per m²."
+#| fig-alt: "Serie annuale dei prezzi richiesti di vendita nel Comune di Modena."
+figura("prezzi_vendita")
+```
+
+```{r}
+tabella("prezzo_vendita_richiesto", 2, dicembre = TRUE)
+```
+
+# Canoni richiesti di affitto
+
+Canoni degli annunci residenziali in euro per m² al mese.
+Non rappresentano tutti i contratti in essere, né stanze o posti letto.
+La media annuale richiede 12 osservazioni mensili disponibili.
+
+```{r}
+#| label: fig-affitti
+#| fig-cap: "Canoni richiesti, media annuale, euro per m² al mese."
+#| fig-alt: "Serie annuale dei canoni richiesti nel Comune di Modena."
+figura("canoni_affitto")
+```
+
+```{r}
+tabella("canone_affitto_richiesto", 2, dicembre = TRUE)
+```
+
+# Studenti UNIMORE
+
+I conteggi disponibili riguardano lauree/corsi di studio con sede didattica
+a Modena. **Non formano una serie amministrativa armonizzata**:
+le estrazioni e le fonti cambiano. Il 2018/19 ha un'attribuzione comunale
+inferita; per il 2016/17 il totale pubblicato non coincide con la somma
+delle componenti. Non si calcolano tassi di crescita su queste osservazioni.
+
+```{r}
+tabella("studenti_lauree")
+```
+
+I conteggi comunali di dottorandi, specializzandi e iscritti ai master
+non sono disponibili nel documento. Il **totale richiesto, incluso il
+post-laurea, rimane n.d. per tutti gli anni**. Le rispettive righe `NA`
+sono conservate nel dataset; i totali dell'intero ateneo non vengono sommati.
+
+# Studenti residenti fuori provincia
+
+La misura disponibile usa la **residenza fuori dalla provincia di Modena**,
+con sede del corso nel Comune. Può comprendere pendolari e non misura
+direttamente chi cerca un alloggio in città. Non equivale alla classificazione
+amministrativa dei fuorisede. Il 2018/19 ha un'attribuzione comunale inferita.
+
+```{r}
+tabella("studenti_fuori_provincia")
+```
+
+Le due osservazioni non consentono di ricostruire un andamento annuale
+omogeneo. Il totale comprensivo del post-laurea rimane non disponibile.
+
+# Redditi dichiarati
+
+Reddito complessivo dichiarato **al lordo dell'IRPEF per soggetto con reddito
+complessivo diverso da zero**, inclusi i redditi negativi.
+Non è il reddito disponibile familiare o il reddito medio di tutti i residenti.
+L'attribuzione territoriale segue il domicilio fiscale definito dal MEF.
+
+La media è ricalcolata dividendo ammontare per frequenza.
+La fonte di lettura del documento è SapereComune, che ripubblica MEF:
+i file primari devono ancora essere verificati.
+L'anno d'imposta 2025 non è disponibile nella ricerca iniziale.
+
+```{r}
+#| label: fig-redditi
+#| fig-cap: "Reddito dichiarato medio, euro correnti per soggetto; anno d'imposta."
+#| fig-alt: "Andamento del reddito dichiarato medio dal 2015 al 2024; 2025 mancante."
+figura("redditi")
+```
+
+```{r}
+tabella("reddito_medio")
+```
+
+# PIL e confronto con l'Italia
+
+## PIL pro capite nominale
+
+Si confrontano la **Provincia di Modena** e l'Italia in euro correnti
+per abitante. Il PIL misura la produzione territoriale e non coincide
+con il reddito dei residenti.
+
+Le tavole ripubblicate da Invokely rimandano a Eurostat, ma usano versioni
+diverse: **10 febbraio 2026** per Modena e **7 ottobre 2026** per l'Italia.
+Il confronto è descrittivo e soggetto a revisione. Il dato nazionale 2025
+è provvisorio; i dati provinciali 2024–2025 non sono disponibili nel documento.
+
+```{r}
+#| label: fig-pil
+#| fig-cap: "PIL pro capite nominale: Provincia di Modena e Italia."
+#| fig-alt: "Confronto del PIL pro capite nominale; la serie provinciale termina nel 2023."
+figura("pil")
+```
+
+```{r}
+p <- read.csv("output/tabelle/confronto_pil.csv")
+knitr::kable(data.frame(
+  Anno = p$anno,
+  "Provincia di Modena (EUR/abitante)" = numero(p$modena_eur_abitante),
+  "Italia (EUR/abitante)" = numero(p$italia_eur_abitante),
+  "Modena / Italia (Italia = 100)" = numero(p$modena_su_italia_100, 1),
+  check.names = FALSE
+), align = c("l", "r", "r", "r"))
+```
+
+Fonti citate nel documento:
+[Modena](https://invokely.ai/en/gdp-per-capita/modena-ith54) e
+[Italia](https://invokely.ai/en/gdp-per-capita/italy).
+I confronti di crescita vanno limitati agli anni disponibili per entrambi.
+
+## Crescita reale nazionale e stime territoriali
+
+La variazione del **PIL totale in volume** è una misura distinta dalla
+variazione del PIL pro capite nominale.
+
+```{r}
+tabella("pil_totale_reale_var_pct", 1)
+```
+
+Le seguenti stime rimangono separate dalle serie precedenti:
+
+```{r}
+s <- dati[dati$stato_dato == "stima", ]
+url <- fonti$url[match(s$fonte_id, fonti$fonte_id)]
+knitr::kable(data.frame(
+  Anno = s$anno, Territorio = s$territorio,
+  Misura = ifelse(s$indicatore == "pil_pro_capite_stima",
+                  "PIL pro capite nominale", "Variazione PIL totale reale"),
+  Valore = numero(s$valore, 1), Unita = s$unita,
+  Fonte = paste0("[", s$fonte_id, "](", url, ")")
+))
+```
+
+La stima SVIMEZ non costituisce una serie ufficiale comunale;
+la stima Prometeia non colma le lacune del PIL pro capite provinciale.
+
+# Copertura e tracciabilità
+
+Il conteggio degli anni con un valore include stime e attribuzioni
+inferite, evidenziate nelle colonne dedicate. **Presenza del valore
+non significa verifica sulla fonte primaria o comparabilità tra anni.**
+
+```{r}
+c <- read.csv("output/tabelle/copertura.csv")
+names(c) <- c("Indicatore", "Territorio", "Anni con valore", "Anni mancanti",
+               "Territorio inferito", "Stime")
+knitr::kable(c)
+```
+
+Ogni osservazione conserva fonte, territorio, unità, periodo, stato e note.
+I CSV usano punto decimale e `NA` per i mancanti; le tabelle del rapporto
+usano la convenzione italiana. Le trasformazioni sono documentate nelle
+[note metodologiche](note/metodologia.md) e negli script R.
+Il [registro delle fonti](data/fonti.csv) distingue i riferimenti citati
+dagli originali effettivamente acquisiti.
+
+```{r}
+#| label: ambiente
+knitr::kable(data.frame(
+  Componente = c("R", "knitr", "rmarkdown"),
+  Versione = c(as.character(getRversion()),
+                as.character(packageVersion("knitr")),
+                as.character(packageVersion("rmarkdown")))
+))
+```

@@ -1,0 +1,27 @@
+project:
+  type: default
+  output-dir: output
+  execute-dir: project
+  render:
+    - report.qmd
+  resources:
+    - note/*.md
+    - data/fonti.csv
+
+lang: it
+
+format:
+  html:
+    theme: cosmo
+    toc: true
+    toc-depth: 2
+    number-sections: true
+    embed-resources: true
+    code-fold: true
+
+execute:
+  echo: false
+  message: false
+  warning: true
+  error: false
+  cache: false
