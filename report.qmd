@@ -1,7 +1,12 @@
 ---
 title: "Housing Modena"
-subtitle: "Demografia, abitazioni, università e redditi · 2015–2025"
-author: "Progetto Housing Modena · ORA! Modena"
+subtitle: "Demografia, abitazioni, università e redditi nella provincia di Modena · 2015–2025"
+author: "Francesco Maura"
+format: html
+# format: revealjs
+editor: visual
+execute:
+  echo: false
 ---
 
 ::: {.callout-note}
