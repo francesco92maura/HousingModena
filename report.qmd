@@ -120,6 +120,9 @@ figura("eta_media")
 
 ## Famiglie e numerosità media
 
+**Perchè di rilievo?\**
+Di base, il numero di residenti è certamente rilevante per comprendere le dinamiche e la pressione abitativa, ma ancor più importate è il numero di famiglie. Infatti, in genere ogni famiglia necessita di una sua abitazione. Lavorare su questo numero permette di valutare il fatto che i residenti potrebbero calare, ma il numero di famiglie rimanere stabile (o perfino aumentare) laddove la dimensione della famiglia media sia decrescente.
+
 La misura disponibile riguarda le **famiglie anagrafiche**, anche di una sola persona. Non coincide con il concetto statistico ISTAT di *nucleo familiare*.
 
 Nel [portale di rendicontazione comunale](https://modena.accountabilitypa.it/settori/indicatori-di-contesto/famiglie/famiglie-a-modena/) le famiglie passano da **`r numero(valore("famiglie", 2015))` nel 2015** a **`r numero(valore("famiglie", 2025))` nel 2025**. Il totale 2025 coincide con la tavola A19d dell'Annuario. La tavola A33d per tipologia presenta invece totali diversi per alcuni anni: non si uniscono le due serie e non si attribuisce la divergenza a una causa non documentata.
@@ -139,7 +142,6 @@ La [numerosità media pubblicata dal Comune](https://modena.accountabilitypa.it/
 #| fig-alt: "Componenti medi nel 2016-2025; valori pubblicati pari a 2,1 o 2,2 e 2015 mancante."
 figura("componenti_famiglia")
 ```
-
 
 ## Studenti UNIMORE
 
@@ -225,7 +227,6 @@ figura("alloggi_non_occupati")
 
 **Non è stata reperita una serie comunale 2015–2025 che separi i vuoti effettivi dagli alloggi utilizzati da non residenti**, né che ne certifichi agibilità, disponibilità all'affitto o intenzioni dei proprietari. La categoria non può quindi essere presentata come offerta abitativa pronta. L'indicatore separato `abitazioni_vuote` resta mancante nel dataset.
 
-
 # Economia
 
 ## PIL e confronto con l'Italia
@@ -285,7 +286,6 @@ figura("famiglie_abitazioni")
 ```
 
 La distanza tra le due misure **non quantifica un surplus disponibile né il fabbisogno abitativo**: un'abitazione può ospitare più famiglie oppure persone non residenti, e una famiglia anagrafica non corrisponde necessariamente a un nucleo che cerca casa. Studenti, pendolari, condizioni degli immobili e accessibilità economica richiedono informazioni ulteriori.
-
 
 # Appendice — Tabelle {#sec-appendice}
 
@@ -393,7 +393,6 @@ knitr::kable(data.frame(
   Fonte = rep(link_fonti("erp_acer_2024"), length(anni)), check.names = FALSE
 ), align = c("l", "r", "r", "r", "l"))
 ```
-
 
 ## Economia
 

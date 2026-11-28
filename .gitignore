@@ -49,7 +49,19 @@ po/*~
 # RStudio Connect folder
 rsconnect/
 
-# compiled code 
+# compiled code
 src/*.o
 src/*.so
 src/*.dll
+
+# Risultati rigenerabili del progetto Housing Modena
+/data/processed/*
+!/data/processed/.gitkeep
+/output/*
+!/output/.gitkeep
+/.quarto/
+/_freeze/
+/report_files/
+/report.html
+
+**/*.quarto_ipynb
