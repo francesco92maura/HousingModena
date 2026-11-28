@@ -59,6 +59,7 @@ src/*.dll
 !/data/processed/.gitkeep
 /output/*
 !/output/.gitkeep
+!/output/report.html
 /.quarto/
 /_freeze/
 /report_files/
