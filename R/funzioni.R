@@ -1,5 +1,5 @@
 # Funzioni comuni. Eseguire gli script dalla cartella del progetto RStudio.
-# Questa prima versione importa il documento locale, senza accessi alla rete.
+# Legge il documento iniziale e gli originali archiviati, senza accessi alla rete.
 
 if (!file.exists("HousingModena.Rproj")) {
   stop("Apri HousingModena.Rproj e lavora dalla cartella principale del progetto.")
@@ -7,7 +7,8 @@ if (!file.exists("HousingModena.Rproj")) {
 
 documento <- file.path("note", "Modena_dati_2015_2025.md")
 argomenti <- c("residenti", "eta_media", "prezzi_vendita", "canoni_affitto",
-               "studenti_unimore", "studenti_fuorisede", "redditi", "pil")
+               "studenti_unimore", "studenti_fuorisede", "redditi", "pil",
+               "n_alloggiMO")
 
 leggi_tabella <- function(sezione, n_colonne) {
   testo <- readLines(documento, encoding = "UTF-8", warn = FALSE)
@@ -58,7 +59,7 @@ serie <- function(indicatore, anno, valore, unita, fonte_id,
                   territorio = "Comune di Modena",
                   livello = "comune", codice = "036023",
                   periodo = as.character(anno), tipo_periodo = "anno",
-                  note = "", stato = NULL) {
+                  note = "", stato = NULL, file_origine = documento) {
   if (is.null(stato)) {
     stato <- ifelse(is.na(valore), "mancante", "riportato_nel_documento")
   }
@@ -67,7 +68,7 @@ serie <- function(indicatore, anno, valore, unita, fonte_id,
     tipo_periodo = tipo_periodo, territorio = territorio,
     livello_territoriale = livello, codice_territorio = codice,
     unita = unita, valore = valore, fonte_id = fonte_id,
-    stato_dato = stato, note = note, file_origine = documento,
+    stato_dato = stato, note = note, file_origine = file_origine,
     stringsAsFactors = FALSE
   )
 }

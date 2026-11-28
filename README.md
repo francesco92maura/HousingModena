@@ -6,29 +6,31 @@ Periodo principale: 2015–2025.
 
 Repository: https://github.com/francesco92maura/HousingModena
 
-## Stato iniziale
+## Stato del progetto
 
 Questa versione è eseguibile **senza collegamento a Internet** e importa
 le tabelle del documento `note/Modena_dati_2015_2025.md`, datato 20 novembre 2026.
-Non scarica ancora le fonti esterne: i loro URL sono riferimenti da verificare,
-non prove di un'acquisizione già effettuata.
+La revisione del 28 novembre 2026 aggiunge originali per famiglie, abitazioni
+ed ERP, archiviati in `data/raw/`. Le altre serie mantengono i riferimenti
+del documento iniziale, ancora da verificare direttamente.
 
 Il documento fornito è conservato senza modifiche. La pipeline produce
-dataset, tabelle, sei grafici e un rapporto HTML con i limiti delle serie.
-I dati originali degli enti saranno aggiunti a `data/raw/` man mano che
-verranno acquisiti. L'importazione di ciascuna fonte potrà essere sostituita
-nel relativo script tematico.
+dataset, tabelle, 14 grafici e un rapporto HTML con i limiti delle serie.
+Il testo è organizzato in Demografia, Abitazioni, Economia e Demografia
+e Housing; tutte le tabelle sono nell'appendice finale, con le fonti cliccabili.
+Le nuove fonti e le discrepanze sono descritte in `note/fonti_abitative.md`.
 
 ## Requisiti
 
 - R e RStudio.
 - Quarto (incluso nelle versioni recenti di RStudio).
-- Pacchetti R `knitr` e `rmarkdown` per il render; le elaborazioni usano R base.
+- Pacchetti R `knitr` e `rmarkdown` per il render, `xml2` per le pagine comunali
+  archiviate e `readxl` per il file originale ISTAT; le elaborazioni usano R base.
 
 Solo se i pacchetti mancano, nella console R:
 
 ```r
-install.packages(c("knitr", "rmarkdown"))
+install.packages(c("knitr", "rmarkdown", "xml2", "readxl"))
 ```
 
 La versione iniziale è stata controllata con R 4.6.1 e Quarto 1.10.19.
@@ -75,6 +77,11 @@ progetto. Non cambiare la cartella di lavoro in `R/` o `R/acquisizione/`.
 Le impostazioni RStudio disattivano il ripristino e il salvataggio automatico
 del workspace, per evitare dipendenze da oggetti di sessioni precedenti.
 
+Per famiglie e numerosità media si usa `R/acquisizione/residenti.R`.
+Per abitazioni, ERP e disponibilità di informazioni sui vuoti si usa
+`R/acquisizione/n_alloggiMO.R`. Anche questi script leggono file locali:
+non ripetono i download a ogni esecuzione.
+
 ## Uso dal terminale
 
 Se Rscript e Quarto sono disponibili nel percorso dei programmi:
@@ -93,17 +100,19 @@ disponibile nel terminale di Windows.
 HousingModena.Rproj           Progetto RStudio
 README.md                    Istruzioni operative
 _quarto.yml                  Configurazione Quarto
-report.qmd                   Rapporto con tabelle e grafici
+report.qmd                   Rapporto con grafici; tabelle in appendice
 note/
   Modena_dati_2015_2025.md    Documento fornito, conservato invariato
   metodologia.md             Definizioni, trasformazioni e limiti
+  fonti_abitative.md          Nuove fonti, estrazioni e discrepanze
+  estrazioni_alloggi.csv      Trascrizioni controllate dei PDF, con pagina
 data/
   fonti.csv                  Registro dei riferimenti e delle acquisizioni
-  raw/                       Originali da acquisire, conservati per data
+  raw/                       Originali acquisiti, conservati per data
   processed/                 Dataset generati: non modificare a mano
 R/
   funzioni.R                 Lettura, formato comune e controlli
-  01_acquisisci.R            Coordinatore degli otto argomenti
+  01_acquisisci.R            Coordinatore dei nove argomenti
   acquisizione/              Uno script indipendente per argomento
   02_elabora.R               Indicatori, tabelle, grafici e controlli
 output/                      Rapporto e risultati rigenerabili
@@ -116,8 +125,8 @@ I nomi dei percorsi sono relativi alla cartella di questo progetto.
 1. Conserva il file così come ricevuto/scaricato in
    `data/raw/ente/AAAA-MM-GG/`, senza sovrascrivere le versioni precedenti.
 2. Aggiorna `data/fonti.csv` con URL, percorso locale, data effettiva di
-   acquisizione e stato della verifica. La prima versione registra come
-   acquisito soltanto il documento fornito.
+   acquisizione e stato della verifica. Distinguere la pagina di origine
+   dal download diretto; conservare l'impronta SHA-256 del file acquisito.
 3. Modifica lo script dell'argomento affinché legga il nuovo originale e
    produca lo stesso schema di colonne.
 4. Registra in `note/metodologia.md` filtri, definizioni, revisioni e differenze.

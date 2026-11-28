@@ -6,6 +6,7 @@ project:
     - report.qmd
   resources:
     - note/*.md
+    - note/*.csv
     - data/fonti.csv
 
 lang: it

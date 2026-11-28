@@ -1,0 +1,19 @@
+indicatore,anno,periodo,tipo_periodo,valore,fonte_id,pagina_pdf,territorio,livello_territoriale,codice_territorio,note
+abitazioni_totali,2019,2019,anno,95715,alloggi_cresme,35,Comune di Modena,comune,036023,Stock abitativo comunale; elaborazione CRESME su dati ISTAT.
+abitazioni_occupate_residenti,2019,2019,anno,82712,alloggi_cresme,35,Comune di Modena,comune,036023,Abitazioni occupate da residenti.
+abitazioni_non_occupate_residenti,2019,2019,anno,13003,alloggi_cresme,35,Comune di Modena,comune,036023,Comprende abitazioni vuote e occupate soltanto da non residenti; non misura gli sfitti.
+abitazioni_totali,2021,2021,anno,95802,alloggi_cresme,35,Comune di Modena,comune,036023,Stock abitativo comunale; elaborazione CRESME su dati ISTAT.
+abitazioni_occupate_residenti,2021,2021,anno,83472,alloggi_cresme,35,Comune di Modena,comune,036023,Abitazioni occupate da residenti.
+abitazioni_non_occupate_residenti,2021,2021,anno,12330,alloggi_cresme,35,Comune di Modena,comune,036023,Comprende abitazioni vuote e occupate soltanto da non residenti; non misura gli sfitti.
+erp_alloggi,2024,2024-12-31,fine_anno,2668,erp_rer_2024,37,Comune di Modena,comune,036023,Tabella provinciale riga Modena; pagina stampata 36. Non e il totale provinciale di 6196.
+erp_sfitti_dichiarati,2025,2025-02-28,rilevazione_puntuale,216,erp_consiglio_2025,34,Comune di Modena,comune,036023,Intervento del consigliere Alberto Bignardi; dato citato in seduta e non rilevazione statistica di fine anno.
+erp_non_utilizzabili_dichiarati,2025,2025-02-28,rilevazione_puntuale,63,erp_consiglio_2025,34,Comune di Modena,comune,036023,Sottoinsieme dei 216 sfitti citati da Alberto Bignardi; condizioni critiche e lavori oltre 25000 euro. Non classificazione tecnica certificata di inagibilita.
+erp_acer_manutenzione,2022,2022-12-31,fine_anno,165,erp_acer_2024,18,Provincia di Modena - gestione ACER,provincia,ITH54,Alloggi ERP vuoti in manutenzione in corso; perimetro gestito da ACER.
+erp_acer_manutenzione,2023,2023-12-31,fine_anno,169,erp_acer_2024,18,Provincia di Modena - gestione ACER,provincia,ITH54,Alloggi ERP vuoti in manutenzione in corso; perimetro gestito da ACER.
+erp_acer_manutenzione,2024,2024-12-31,fine_anno,151,erp_acer_2024,18,Provincia di Modena - gestione ACER,provincia,ITH54,Alloggi ERP vuoti in manutenzione in corso; perimetro gestito da ACER.
+erp_acer_inagibili,2022,2022-12-31,fine_anno,18,erp_acer_2024,18,Provincia di Modena - gestione ACER,provincia,ITH54,Alloggi ERP vuoti sospesi per inagibilita; perimetro gestito da ACER.
+erp_acer_inagibili,2023,2023-12-31,fine_anno,21,erp_acer_2024,18,Provincia di Modena - gestione ACER,provincia,ITH54,Alloggi ERP vuoti sospesi per inagibilita; perimetro gestito da ACER.
+erp_acer_inagibili,2024,2024-12-31,fine_anno,21,erp_acer_2024,18,Provincia di Modena - gestione ACER,provincia,ITH54,Alloggi ERP vuoti sospesi per inagibilita; perimetro gestito da ACER.
+erp_acer_ristrutturazione,2022,2022-12-31,fine_anno,26,erp_acer_2024,18,Provincia di Modena - gestione ACER,provincia,ITH54,Alloggi ERP vuoti sospesi per programma di ristrutturazione; non comprende tutte le altre cause di indisponibilita.
+erp_acer_ristrutturazione,2023,2023-12-31,fine_anno,40,erp_acer_2024,18,Provincia di Modena - gestione ACER,provincia,ITH54,Alloggi ERP vuoti sospesi per programma di ristrutturazione; non comprende tutte le altre cause di indisponibilita.
+erp_acer_ristrutturazione,2024,2024-12-31,fine_anno,48,erp_acer_2024,18,Provincia di Modena - gestione ACER,provincia,ITH54,Alloggi ERP vuoti sospesi per programma di ristrutturazione; non comprende tutte le altre cause di indisponibilita.
